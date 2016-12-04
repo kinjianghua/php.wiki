@@ -10,35 +10,51 @@
 // $db = mysql_connect('localhost', 'kinjianghua', 'wifi');
 
 // DB接続例：mysqliクラスをオブジェクト化してから使う
+
 $db = new mysqli('localhost', 'kinjianghua', 'wifi', 'saitama');
 
 // ????
 if ($db->connect_error) {
+
     echo $db->connect_error;
+
     exit();
+
 } else {
+
     $db->set_charset("utf8");
+
     echo "接続成功! <br>";
+
 }
 
 // ここにDB処理いろいろ書く（後述）
 
 // 完成済みのSELECT文を実行する
+
 $sql = "SELECT userid, user_name FROM demo";
 
 if ($result = $db->query($sql)) {
+
     // 連想配列を取得
+
     while ($row = $result->fetch_assoc()) {
+
         echo "USER_ID : " . $row["userid"] . ", USER_NAME : " . $row["user_name"] . "<br>";
+
     }
+
     // 結果セットを閉じる
+
     $result->close();
 }
 
 // // オブジェクト型
+
 // echo "rows=" . $result->num_rows;
 
 // // 手続き型
+
 // echo "rows=" . mysqli_num_rows($result);
 
  $db->query("CREATE TABLE product(id INTEGER PRIMARY KEY, name STRING, price INTEGER)");
